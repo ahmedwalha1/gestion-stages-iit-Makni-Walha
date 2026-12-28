@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Votre espace - Suivi des stages</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-erreur">
+    <h1>Votre espace est à une autre adresse</h1>
+    <p>Ce site est réservé à l'administrateur. Les enseignants et les étudiants se connectent sur
+        <a th:href="${adresseCsr}" th:text="${adresseCsr}"></a>, avec le même email et le même mot de passe.</p>
+    <div class="actions">
+        <a class="bouton bouton-principal" th:href="${adresseCsr}">Ouvrir mon espace</a>
+        <form method="post" th:action="@{/logout}"><button class="bouton">Se déconnecter</button></form>
+    </div>
+</main>
+</body>
+</html>

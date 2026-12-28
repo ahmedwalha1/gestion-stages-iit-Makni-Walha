@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Étudiants</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <a class="retour" th:href="@{/admin/etudiants}"><svg th:replace="~{fragments/communs :: icone('retour')}"></svg>Étudiants</a>
+    <div class="titre-page"><div><h1 th:text="${id} ? 'Modifier l\'étudiant' : 'Ajouter un étudiant'"></h1></div></div>
+
+    <form class="bloc" method="post" novalidate th:object="${formulaire}"
+          th:action="${id} ? @{/admin/etudiants/{id}(id=${id})} : @{/admin/etudiants}">
+        <div class="bloc-corps formulaire">
+            <p th:replace="~{fragments/formulaire :: erreurs}"></p>
+            <div class="formulaire-grille">
+                <div th:replace="~{fragments/formulaire :: champ('prenom', 'Prénom', 'text', true, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('nom', 'Nom', 'text', true, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('email', 'Adresse email', 'email', true, 'Sert d\'identifiant de connexion.')}"></div>
+                <div th:replace="~{fragments/formulaire :: motDePasse(${id != null})}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('numeroCarte', 'Numéro de carte étudiant', 'text', true, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('telephone', 'Téléphone', 'tel', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('filiere', 'Filière', 'text', true, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('niveau', 'Niveau', 'text', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('promotion', 'Promotion', 'text', false, 'Par exemple 2026-2027.')}"></div>
+                <label th:replace="~{fragments/formulaire :: compteActif}"></label>
+            </div>
+            <div class="formulaire-pied">
+                <button class="bouton bouton-principal" th:text="${id} ? 'Enregistrer' : 'Ajouter l\'étudiant'"></button>
+                <a class="bouton" th:href="@{/admin/etudiants}">Annuler</a>
+            </div>
+        </div>
+    </form>
+
+</th:block>
+</body>
+</html>

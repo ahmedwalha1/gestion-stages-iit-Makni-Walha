@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Stages</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <div class="titre-page">
+        <div><h1>Stages</h1></div>
+        <a class="bouton bouton-principal" th:href="@{/admin/stages/nouveau}"><svg th:replace="~{fragments/communs :: icone('ajouter')}"></svg>Créer un stage</a>
+    </div>
+    <form class="recherche" role="search" method="get" th:action="@{/admin/stages}">
+        <label class="lecteur-ecran" for="motCle">Rechercher</label>
+        <input type="search" id="motCle" name="motCle" th:value="${motCle}" placeholder="Titre, étudiant ou entreprise">
+        <label class="lecteur-ecran" for="statut">Statut</label>
+        <select id="statut" name="statut">
+            <option value="">Tous les statuts</option>
+            <option th:each="valeur : ${statuts}" th:value="${valeur}" th:text="${valeur.libelle}" th:selected="${valeur == statut}"></option>
+        </select>
+        <button class="bouton">Rechercher</button>
+    </form>
+
+    <section class="bloc">
+        <p class="vide" th:if="${page.empty}"><strong>Aucun stage trouvé</strong>Modifiez la recherche ou créez un stage.</p>
+        <table class="tableau" th:unless="${page.empty}">
+            <thead><tr><th>Stage</th><th>Entreprise</th><th>Encadrant</th><th>Étapes validées</th><th>Statut</th></tr></thead>
+            <tbody>
+            <tr th:each="stage : ${page.content}">
+                <td><a th:href="@{/admin/stages/{id}(id=${stage.id})}"><strong th:text="${stage.titre}"></strong></a><small th:text="${stage.etudiant.nomComplet}"></small></td>
+                <td data-label="Entreprise" th:text="${stage.entreprise.nom}"></td>
+                <td data-label="Encadrant" th:text="${stage.enseignant != null ? stage.enseignant.nomComplet : 'À affecter'}"></td>
+                <td data-label="Étapes"><div th:replace="~{fragments/suivi :: miniParcours(${stage})}"></div></td>
+                <td data-label="Statut"><span th:replace="~{fragments/communs :: badge(${stage.statut})}"></span></td>
+            </tr>
+            </tbody>
+        </table>
+        <footer th:replace="~{fragments/communs :: pagination('/admin/stages', ${page})}"></footer>
+    </section>
+
+</th:block>
+</body>
+</html>

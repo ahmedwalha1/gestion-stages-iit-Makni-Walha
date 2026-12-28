@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Tableau de bord</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <div class="titre-page">
+        <div>
+            <h1>Tableau de bord</h1>
+            <p th:if="${stats.stagesSansEncadrant > 0}">[[${stats.stagesSansEncadrant}]] [[${stats.stagesSansEncadrant > 1 ? 'stages attendent' : 'stage attend'}]] un enseignant encadrant.</p>
+            <p th:if="${stats.stagesSansEncadrant == 0}">Tous les stages ont un enseignant encadrant.</p>
+        </div>
+        <a class="bouton bouton-principal" th:href="@{/admin/stages/nouveau}"><svg th:replace="~{fragments/communs :: icone('ajouter')}"></svg>Créer un stage</a>
+    </div>
+
+    <div class="pile">
+        <dl class="chiffres nombre">
+            <div><dt>Stages</dt><dd th:text="${stats.totalStages}"></dd></div>
+            <div th:classappend="${stats.stagesSansEncadrant > 0} ? 'attention'"><dt>Sans encadrant</dt><dd th:text="${stats.stagesSansEncadrant}"></dd></div>
+            <div><dt>Étudiants</dt><dd th:text="${stats.totalEtudiants}"></dd></div>
+            <div><dt>Enseignants</dt><dd th:text="${stats.totalEnseignants}"></dd></div>
+            <div><dt>Entreprises</dt><dd th:text="${stats.totalEntreprises}"></dd></div>
+        </dl>
+
+        <div class="colonnes">
+            <section class="bloc">
+                <header><h2>Stages non terminés</h2><a class="lien-action" th:href="@{/admin/stages}">Tous les stages</a></header>
+                <p class="vide" th:if="${#lists.isEmpty(stages)}"><strong>Aucun stage en cours</strong>Créez un stage pour commencer le suivi.</p>
+                <table class="tableau" th:unless="${#lists.isEmpty(stages)}">
+                    <thead><tr><th>Étudiant</th><th>Encadrant</th><th>Étapes validées</th></tr></thead>
+                    <tbody>
+                    <tr th:each="stage : ${stages}">
+                        <td><a th:href="@{/admin/stages/{id}(id=${stage.id})}"><strong th:text="${stage.etudiant.nomComplet}"></strong></a><small th:text="${stage.titre}"></small></td>
+                        <td data-label="Encadrant">
+                            <span th:if="${stage.enseignant}" th:text="${stage.enseignant.nomComplet}"></span>
+                            <a class="lien-action" th:unless="${stage.enseignant}" th:href="@{/admin/affectations}">Affecter un enseignant</a>
+                        </td>
+                        <td data-label="Étapes"><div th:replace="~{fragments/suivi :: miniParcours(${stage})}"></div></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+            <section class="bloc">
+                <header><h2>Répartition par statut</h2></header>
+                <div class="bloc-corps"><ul th:replace="~{fragments/communs :: repartition(${stats.stagesParStatut}, ${stats.totalStages})}"></ul></div>
+            </section>
+        </div>
+    </div>
+
+</th:block>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Détail du stage</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <a class="retour" th:href="@{/admin/stages}"><svg th:replace="~{fragments/communs :: icone('retour')}"></svg>Stages</a>
+    <div class="titre-page">
+        <div>
+            <h1 th:text="${stage.titre}"></h1>
+            <p>[[${stage.etudiant.nomComplet}]], [[${stage.etudiant.filiere}]]</p>
+        </div>
+        <div class="actions">
+            <span th:replace="~{fragments/communs :: badge(${stage.statut})}"></span>
+            <a class="bouton bouton-petit" th:href="@{/admin/stages/{id}/modifier(id=${stage.id})}">Modifier</a>
+            <form th:replace="~{fragments/communs :: supprimer(|/admin/stages/${stage.id}/supprimer|, |Le stage « ${stage.titre} » et tout son suivi (étapes, réunions, observations, livrables) seront supprimés définitivement.|)}"></form>
+        </div>
+    </div>
+
+    <div class="pile">
+        <section class="bloc"><div class="bloc-corps"><ol th:replace="~{fragments/suivi :: parcours(${stage})}"></ol></div></section>
+        <div class="colonnes">
+            <section class="bloc">
+                <header><h2>Informations</h2></header>
+                <div class="bloc-corps"><dl th:replace="~{fragments/suivi :: fiche(${stage})}"></dl></div>
+            </section>
+            <div class="pile">
+                <section class="bloc">
+                    <header><h2>Avancement déclaré par l'étudiant</h2></header>
+                    <div class="bloc-corps"><div th:replace="~{fragments/suivi :: avancement(${stage})}"></div></div>
+                </section>
+                <section class="bloc">
+                    <header><h2>Enseignant encadrant</h2></header>
+                    <div class="bloc-corps">
+                        <p th:if="${stage.enseignant}">[[${stage.enseignant.nomComplet}]]<br><a th:href="|mailto:${stage.enseignant.email}|" th:text="${stage.enseignant.email}"></a></p>
+                        <a class="bouton" th:unless="${stage.enseignant}" th:href="@{/admin/affectations}">Affecter un enseignant</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <section class="bloc"><header><h2>Observations et recommandations</h2></header><th:block th:replace="~{fragments/suivi :: observations(${observations})}"></th:block></section>
+        <section class="bloc"><header><h2>Réunions de suivi</h2></header><th:block th:replace="~{fragments/suivi :: reunions(${reunions})}"></th:block></section>
+        <section class="bloc"><header><h2>Livrables</h2></header><th:block th:replace="~{fragments/suivi :: livrables(${livrables})}"></th:block></section>
+    </div>
+
+</th:block>
+</body>
+</html>

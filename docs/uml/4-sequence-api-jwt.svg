@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1380 834" width="1380" height="834" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<title>Séquence : connexion et appel de l&#x27;API (CSR)</title><defs>
+<marker id="f" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M1 1 10 4.5 1 8" fill="none" stroke="#52615a" stroke-width="1.3"/></marker>
+<marker id="p" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0 10 4.5 0 9z" fill="#52615a"/></marker>
+<marker id="h" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M1 1 14 7 1 13z" fill="#fff" stroke="#52615a" stroke-width="1.2"/></marker>
+<marker id="c" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1 6 9 1.5 17 6 9 10.500z" fill="#52615a"/></marker>
+</defs>
+<rect width="1380" height="834" fill="#fff"/>
+<text x="30" y="38" font-size="19" font-weight="700" fill="#14211c">Séquence : connexion et appel de l&#x27;API (CSR)</text>
+<path d="M115.0 110V810" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="31.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="115.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">Interface CSR</text>
+<text x="115.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">api.js</text>
+<path d="M339.0 110V810" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="255.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="339.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">JwtAuthenticationFilter</text>
+<text x="339.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">Spring Security</text>
+<path d="M563.0 110V810" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="479.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="563.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">AuthRestController</text>
+<text x="563.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">API</text>
+<path d="M787.0 110V810" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="703.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="787.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">StageRestController</text>
+<text x="787.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">API</text>
+<path d="M1011.0 110V810" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="927.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="1011.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">StageServiceImpl</text>
+<text x="1011.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">service</text>
+<path d="M1235.0 110V810" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="1151.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="1235.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">StageRepository</text>
+<text x="1235.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">repository</text>
+<path d="M115.0 160 L561.0 160" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="339.0" y="153" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /api/v1/auth/login { email, motDePasse }</text>
+<path d="M563.0 190 L597.0 190 L597.0 208 L566.0 208" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="605.0" y="204" text-anchor="start" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">mot de passe vérifié (BCrypt)</text>
+<path d="M563.0 248 L117.0 248" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="339.0" y="241" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">200 { token, user }</text>
+<path d="M115.0 278 L149.0 278 L149.0 296 L118.0 296" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="157.0" y="292" text-anchor="start" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">jeton gardé en sessionStorage</text>
+<path d="M115.0 336 L337.0 336" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="227.0" y="329" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">GET /stages/mon-stage + Bearer</text>
+<text x="76" y="377" text-anchor="start" fill="#92480a" font-size="12" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[jeton absent, faux ou expiré]</text>
+<path d="M339.0 406 L117.0 406" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="227.0" y="399" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">401 { message }</text>
+<path d="M20 430H1360" stroke="#92480a" stroke-dasharray="6 4"/>
+<text x="76" y="447" text-anchor="start" fill="#92480a" font-size="12" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[jeton valide]</text>
+<path d="M339.0 476 L785.0 476" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="563.0" y="469" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">requête avec l&#x27;utilisateur authentifié</text>
+<path d="M787.0 520 L1009.0 520" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="899.0" y="513" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">trouverStageEtudiant(email)</text>
+<path d="M1011.0 564 L1233.0 564" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="1123.0" y="557" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">findByEtudiantEmail...</text>
+<path d="M1235.0 608 L1013.0 608" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="1123.0" y="601" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">List&lt;Stage&gt;</text>
+<path d="M1011.0 652 L789.0 652" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="899.0" y="645" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Stage</text>
+<path d="M787.0 682 L821.0 682 L821.0 700 L790.0 700" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="829.0" y="696" text-anchor="start" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">StageMapper.toDTO</text>
+<path d="M787.0 740 L117.0 740" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="451.0" y="733" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">200 StageResponseDTO (JSON)</text>
+<rect x="20" y="360" width="1340" height="404" fill="none" stroke="#92480a" rx="3"/><path d="M20 380h36l8-8V360H20z" fill="#fdf3e1" stroke="#92480a"/>
+<text x="28" y="375" text-anchor="start" fill="#92480a" font-size="12" font-weight="600">alt</text>
+</svg>

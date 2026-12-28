@@ -1,0 +1,19 @@
+# Compilation
+target/
+
+# IntelliJ IDEA (les configurations partagées sont dans .run/)
+.idea/*
+!.idea/misc.xml
+!.idea/encodings.xml
+*.iml
+
+# Mots de passe locaux
+.env
+
+*.log
+
+# Outils locaux (journaux de session)
+.claude/
+.claude-flow/
+.remember/
+.swarm/

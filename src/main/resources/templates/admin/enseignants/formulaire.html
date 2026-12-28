@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Enseignants</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <a class="retour" th:href="@{/admin/enseignants}"><svg th:replace="~{fragments/communs :: icone('retour')}"></svg>Enseignants</a>
+    <div class="titre-page"><div><h1 th:text="${id} ? 'Modifier l\'enseignant' : 'Ajouter un enseignant'"></h1></div></div>
+
+    <form class="bloc" method="post" novalidate th:object="${formulaire}"
+          th:action="${id} ? @{/admin/enseignants/{id}(id=${id})} : @{/admin/enseignants}">
+        <div class="bloc-corps formulaire">
+            <p th:replace="~{fragments/formulaire :: erreurs}"></p>
+            <div class="formulaire-grille">
+                <div th:replace="~{fragments/formulaire :: champ('prenom', 'Prénom', 'text', true, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('nom', 'Nom', 'text', true, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('email', 'Adresse email', 'email', true, 'Sert d\'identifiant de connexion.')}"></div>
+                <div th:replace="~{fragments/formulaire :: motDePasse(${id != null})}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('matricule', 'Matricule', 'text', true, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('telephone', 'Téléphone', 'tel', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('specialite', 'Spécialité', 'text', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('grade', 'Grade', 'text', false, null)}"></div>
+                <label th:replace="~{fragments/formulaire :: compteActif}"></label>
+            </div>
+            <div class="formulaire-pied">
+                <button class="bouton bouton-principal" th:text="${id} ? 'Enregistrer' : 'Ajouter l\'enseignant'"></button>
+                <a class="bouton" th:href="@{/admin/enseignants}">Annuler</a>
+            </div>
+        </div>
+    </form>
+
+</th:block>
+</body>
+</html>

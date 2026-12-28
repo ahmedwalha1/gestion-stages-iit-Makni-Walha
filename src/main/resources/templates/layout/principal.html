@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title layout:title-pattern="$CONTENT_TITLE - $LAYOUT_TITLE">Suivi des stages</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+    <script defer th:src="@{/js/app.js}"></script>
+</head>
+<body>
+<a class="evitement" href="#contenu">Aller au contenu</a>
+<div class="application">
+
+    <aside class="menu" id="menu">
+        <a class="marque" th:href="@{/admin/dashboard}">
+            <img th:src="@{/images/logo.svg}" alt="">
+            <span>Suivi des stages
+                <small>Administration</small>
+            </span>
+        </a>
+        <nav aria-label="Menu principal" th:with="chemin=${cheminCourant ?: ''}">
+            <ul>
+                <li th:replace="~{fragments/communs :: lien('/admin/dashboard', 'accueil', 'Tableau de bord', ${#strings.startsWith(chemin, '/admin/dashboard')})}"></li>
+                <li th:replace="~{fragments/communs :: lien('/admin/stages', 'stages', 'Stages', ${#strings.startsWith(chemin, '/admin/stages')})}"></li>
+                <li th:replace="~{fragments/communs :: lien('/admin/affectations', 'affectations', 'Affectations', ${#strings.startsWith(chemin, '/admin/affectations')})}"></li>
+                <li th:replace="~{fragments/communs :: lien('/admin/etudiants', 'etudiants', 'Étudiants', ${#strings.startsWith(chemin, '/admin/etudiants')})}"></li>
+                <li th:replace="~{fragments/communs :: lien('/admin/enseignants', 'enseignants', 'Enseignants', ${#strings.startsWith(chemin, '/admin/enseignants')})}"></li>
+                <li th:replace="~{fragments/communs :: lien('/admin/entreprises', 'entreprises', 'Entreprises', ${#strings.startsWith(chemin, '/admin/entreprises')})}"></li>
+                <li th:replace="~{fragments/communs :: lien('/admin/statistiques', 'statistiques', 'Statistiques', ${#strings.startsWith(chemin, '/admin/statistiques')})}"></li>
+            </ul>
+        </nav>
+    </aside>
+    <div class="voile"></div>
+
+    <div>
+        <header class="entete">
+            <button type="button" class="bouton bouton-petit ouvrir-menu" aria-controls="menu" aria-expanded="false">
+                <svg th:replace="~{fragments/communs :: icone('menu')}"></svg> Menu
+            </button>
+            <p class="compte" th:if="${compte}">[[${compte.nomComplet}]]<span th:text="${compte.email}"></span></p>
+            <form th:action="@{/logout}" method="post">
+                <button class="bouton bouton-petit">
+                    <svg th:replace="~{fragments/communs :: icone('deconnexion')}"></svg> Déconnexion
+                </button>
+            </form>
+        </header>
+        <main class="contenu" id="contenu">
+            <p class="message message-succes" role="status" th:if="${succes}">
+                <svg th:replace="~{fragments/communs :: icone('succes')}"></svg><span th:text="${succes}"></span>
+            </p>
+            <p class="message message-erreur" role="alert" th:if="${erreur}">
+                <svg th:replace="~{fragments/communs :: icone('erreur')}"></svg><span th:text="${erreur}"></span>
+            </p>
+            <th:block layout:fragment="contenu"></th:block>
+        </main>
+    </div>
+</div>
+
+<dialog id="confirmation" aria-labelledby="titre-confirmation">
+    <h2 id="titre-confirmation">Confirmer la suppression</h2>
+    <p></p>
+    <form method="dialog" class="actions">
+        <button class="bouton" value="annuler">Annuler</button>
+        <button class="bouton bouton-danger" value="supprimer">Supprimer</button>
+    </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Entreprises</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <a class="retour" th:href="@{/admin/entreprises}"><svg th:replace="~{fragments/communs :: icone('retour')}"></svg>Entreprises</a>
+    <div class="titre-page"><div><h1 th:text="${id} ? 'Modifier l\'entreprise' : 'Ajouter une entreprise'"></h1></div></div>
+
+    <form class="bloc" method="post" novalidate th:object="${formulaire}"
+          th:action="${id} ? @{/admin/entreprises/{id}(id=${id})} : @{/admin/entreprises}">
+        <div class="bloc-corps formulaire">
+            <p th:replace="~{fragments/formulaire :: erreurs}"></p>
+            <div class="formulaire-grille">
+                <div th:replace="~{fragments/formulaire :: champ('nom', 'Nom', 'text', true, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('secteur', 'Secteur d\'activité', 'text', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('adresse', 'Adresse', 'text', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('ville', 'Ville', 'text', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('tuteurEntreprise', 'Tuteur en entreprise', 'text', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('emailContact', 'Email de contact', 'email', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('telephone', 'Téléphone', 'tel', false, null)}"></div>
+                <div th:replace="~{fragments/formulaire :: champ('siteWeb', 'Site web', 'url', false, 'Commence par https://')}"></div>
+            </div>
+            <div class="formulaire-pied">
+                <button class="bouton bouton-principal" th:text="${id} ? 'Enregistrer' : 'Ajouter l\'entreprise'"></button>
+                <a class="bouton" th:href="@{/admin/entreprises}">Annuler</a>
+            </div>
+        </div>
+    </form>
+
+</th:block>
+</body>
+</html>

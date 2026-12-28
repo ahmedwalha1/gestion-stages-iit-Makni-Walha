@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Suivi des stages</title>
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="stylesheet" href="css/app.css">
+    <script src="config.js"></script>
+    <script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div id="application"></div>
+<noscript>Cette interface a besoin de JavaScript.</noscript>
+
+<dialog id="confirmation" aria-labelledby="titre-confirmation">
+    <h2 id="titre-confirmation">Confirmer la suppression</h2>
+    <p></p>
+    <form method="dialog" class="actions">
+        <button class="bouton" value="annuler">Annuler</button>
+        <button class="bouton bouton-danger" value="supprimer">Supprimer</button>
+    </form>
+</dialog>
+</body>
+</html>

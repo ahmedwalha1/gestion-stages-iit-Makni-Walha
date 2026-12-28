@@ -1,0 +1,10 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="1 - Application (port 8081)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="com.iit.stages.GestionStagesApplication" />
+    <module name="gestion-stages" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

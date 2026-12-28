@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Enseignants</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <div class="titre-page">
+        <div><h1>Enseignants</h1></div>
+        <a class="bouton bouton-principal" th:href="@{/admin/enseignants/nouveau}"><svg th:replace="~{fragments/communs :: icone('ajouter')}"></svg>Ajouter un enseignant</a>
+    </div>
+    <form th:replace="~{fragments/communs :: recherche('/admin/enseignants', 'Nom, email, matricule ou spécialité')}"></form>
+
+    <section class="bloc">
+        <p class="vide" th:if="${page.empty}"><strong>Aucun enseignant trouvé</strong>Modifiez la recherche ou ajoutez un enseignant.</p>
+        <table class="tableau" th:unless="${page.empty}">
+            <thead><tr><th>Enseignant</th><th>Matricule</th><th>Spécialité</th><th>Compte</th><th><span class="lecteur-ecran">Actions</span></th></tr></thead>
+            <tbody>
+            <tr th:each="enseignant : ${page.content}">
+                <td><strong th:text="${enseignant.nomComplet}"></strong><small th:text="${enseignant.email}"></small></td>
+                <td data-label="Matricule" th:text="${enseignant.matricule}"></td>
+                <td data-label="Spécialité">[[${enseignant.specialite ?: 'Non renseignée'}]]<small th:if="${enseignant.grade}" th:text="${enseignant.grade}"></small></td>
+                <td data-label="Compte"><span class="badge" th:classappend="${enseignant.actif} ? '' : 'badge-inactif'" th:text="${enseignant.actif} ? 'Actif' : 'Inactif'"></span></td>
+                <td class="cellule-actions"><div class="actions">
+                    <a class="lien-action" th:href="@{/admin/enseignants/{id}/modifier(id=${enseignant.id})}">Modifier</a>
+                    <form th:replace="~{fragments/communs :: supprimer(|/admin/enseignants/${enseignant.id}/supprimer|, |Le compte de ${enseignant.nomComplet} sera supprimé définitivement.|)}"></form>
+                </div></td>
+            </tr>
+            </tbody>
+        </table>
+        <footer th:replace="~{fragments/communs :: pagination('/admin/enseignants', ${page})}"></footer>
+    </section>
+
+</th:block>
+</body>
+</html>

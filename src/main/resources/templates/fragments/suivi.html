@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Suivi d'un stage, en lecture seule : il est modifié dans l'interface CSR. -->
+
+<ol th:fragment="parcours(stage)" class="parcours">
+    <li th:each="etape : ${stage.etapes}" th:class="${etape.statut.name()}">
+        <strong th:text="${etape.titre}"></strong>
+        <span th:text="${etape.statut.libelle}"></span>
+        <span th:if="${etape.dateEcheance}">Échéance [[${#temporals.format(etape.dateEcheance, 'd MMM')}]]</span>
+    </li>
+</ol>
+
+<div th:fragment="miniParcours(stage)" class="mini-parcours">
+    <span aria-hidden="true"><i th:each="etape : ${stage.etapes}" th:class="${etape.statut.name()}"></i></span>
+    [[${stage.nombreEtapesValidees}]] sur [[${stage.etapes.size()}]]
+</div>
+
+<div th:fragment="avancement(stage)" class="jauge">
+    <div>
+        <strong>[[${stage.avancementDeclare}]] %</strong>
+        <span class="petit discret" th:text="${stage.dateAvancement} ? |Déclaré le ${#temporals.format(stage.dateAvancement, 'd MMMM yyyy')}| : 'Pas encore déclaré'"></span>
+    </div>
+    <div class="jauge-piste"><div th:style="|--part: ${stage.avancementDeclare}%|"></div></div>
+    <p class="texte-libre discret" th:if="${stage.commentaireAvancement}" th:text="${stage.commentaireAvancement}"></p>
+</div>
+
+<dl th:fragment="fiche(stage)" class="fiche">
+    <div class="large" th:if="${stage.description}"><dt>Description</dt><dd class="texte-libre" th:text="${stage.description}"></dd></div>
+    <div><dt>Période</dt><dd>[[${#temporals.format(stage.dateDebut, 'd MMM yyyy')}]] au [[${#temporals.format(stage.dateFin, 'd MMM yyyy')}]]</dd></div>
+    <div th:if="${stage.technologies}"><dt>Technologies</dt><dd th:text="${stage.technologies}"></dd></div>
+    <div><dt>Entreprise</dt><dd>[[${stage.entreprise.nom}]]<th:block th:if="${stage.entreprise.ville}">, [[${stage.entreprise.ville}]]</th:block></dd></div>
+    <div th:if="${stage.entreprise.tuteurEntreprise}"><dt>Tuteur en entreprise</dt><dd th:text="${stage.entreprise.tuteurEntreprise}"></dd></div>
+    <div th:if="${stage.entreprise.emailContact}"><dt>Contact de l'entreprise</dt><dd><a th:href="|mailto:${stage.entreprise.emailContact}|" th:text="${stage.entreprise.emailContact}"></a></dd></div>
+</dl>
+
+<th:block th:fragment="reunions(reunions)">
+    <p class="vide" th:if="${#lists.isEmpty(reunions)}"><strong>Aucune réunion</strong>Les réunions de suivi apparaîtront ici.</p>
+    <ul class="liste" th:unless="${#lists.isEmpty(reunions)}">
+        <li th:each="reunion : ${reunions}">
+            <div class="liste-ligne">
+                <div>
+                    <h3 th:text="${reunion.sujet}"></h3>
+                    <p class="petit discret">[[${#temporals.format(reunion.dateReunion, 'EEEE d MMMM yyyy, HH:mm')}]]<th:block th:if="${reunion.lieuOuLien}"> · [[${reunion.lieuOuLien}]]</th:block></p>
+                </div>
+                <span th:replace="~{fragments/communs :: badge(${reunion.statut})}"></span>
+            </div>
+            <p class="texte-libre" th:if="${reunion.compteRendu}" th:text="${reunion.compteRendu}"></p>
+        </li>
+    </ul>
+</th:block>
+
+<th:block th:fragment="observations(observations)">
+    <p class="vide" th:if="${#lists.isEmpty(observations)}"><strong>Aucune observation</strong>Les observations et recommandations de l'encadrant apparaîtront ici.</p>
+    <ul class="liste" th:unless="${#lists.isEmpty(observations)}">
+        <li th:each="observation : ${observations}">
+            <div class="liste-ligne">
+                <p class="petit discret">[[${observation.auteur.nomComplet}]], le [[${#temporals.format(observation.dateCreation, 'd MMMM yyyy')}]]</p>
+                <span th:replace="~{fragments/communs :: badge(${observation.type})}"></span>
+            </div>
+            <p class="texte-libre" th:text="${observation.contenu}"></p>
+        </li>
+    </ul>
+</th:block>
+
+<th:block th:fragment="livrables(livrables)">
+    <p class="vide" th:if="${#lists.isEmpty(livrables)}"><strong>Aucun livrable</strong>Les livrables déposés par l'étudiant apparaîtront ici.</p>
+    <ul class="liste" th:unless="${#lists.isEmpty(livrables)}">
+        <li th:each="livrable : ${livrables}">
+            <div class="liste-ligne">
+                <div>
+                    <h3 th:text="${livrable.titre}"></h3>
+                    <p class="petit discret">Déposé le [[${#temporals.format(livrable.dateDepot, 'd MMMM yyyy')}]]</p>
+                </div>
+                <span class="badge" th:text="${livrable.type.libelle}"></span>
+            </div>
+            <p class="texte-libre" th:if="${livrable.description}" th:text="${livrable.description}"></p>
+            <div class="actions" th:if="${livrable.urlLien}">
+                <a class="lien-action" th:href="${livrable.urlLien}" target="_blank" rel="noopener noreferrer">Ouvrir le lien<span class="lecteur-ecran"> (nouvel onglet)</span></a>
+            </div>
+        </li>
+    </ul>
+</th:block>
+
+</body>
+</html>

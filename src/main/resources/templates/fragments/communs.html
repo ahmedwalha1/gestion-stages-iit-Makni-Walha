@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<svg th:fragment="icone(nom)" class="icone" aria-hidden="true"><use th:href="@{|/images/icones.svg#${nom}|}"/></svg>
+
+<ul>
+    <li th:fragment="lien(url, nomIcone, texte, actif)">
+        <a th:href="@{${url}}" th:attr="aria-current=${actif} ? 'page'">
+            <svg th:replace="~{:: icone(${nomIcone})}"></svg> [[${texte}]]
+        </a>
+    </li>
+</ul>
+
+<!-- Statut (n'importe quelle énumération qui possède un libellé) -->
+<span th:fragment="badge(statut)" class="badge" th:classappend="|badge-${statut.name()}|" th:text="${statut.libelle}"></span>
+
+<!-- Recherche simple par mot clé -->
+<form th:fragment="recherche(url, exemple)" class="recherche" role="search" method="get" th:action="@{${url}}">
+    <label class="lecteur-ecran" for="motCle">Rechercher</label>
+    <input type="search" id="motCle" name="motCle" th:value="${motCle}" th:placeholder="${exemple}">
+    <button class="bouton">Rechercher</button>
+</form>
+
+<!-- Pagination : url est l'adresse de la liste, page la page Spring Data -->
+<footer th:fragment="pagination(url, page)" class="pagination" th:if="${page.totalPages > 1}">
+    <span>Page [[${page.number + 1}]] sur [[${page.totalPages}]] ([[${page.totalElements}]] résultats)</span>
+    <nav aria-label="Pagination">
+        <a class="bouton bouton-petit" th:if="${page.hasPrevious()}"
+           th:href="@{${url}(page=${page.number - 1},motCle=${motCle ?: ''},statut=${statut ?: ''})}">Précédent</a>
+        <a class="bouton bouton-petit" th:if="${page.hasNext()}"
+           th:href="@{${url}(page=${page.number + 1},motCle=${motCle ?: ''},statut=${statut ?: ''})}">Suivant</a>
+    </nav>
+</footer>
+
+<!-- Bouton de suppression avec confirmation (voir js/app.js) -->
+<form th:fragment="supprimer(url, question)" method="post" th:action="@{${url}}" th:attr="data-confirmation=${question}">
+    <input type="hidden" name="stageId" th:if="${stage}" th:value="${stage.id}">
+    <button class="lien-action danger">Supprimer</button>
+</form>
+
+<!-- Répartition en barres horizontales : donnees associe un libellé à un nombre -->
+<ul th:fragment="repartition(donnees, total)" class="repartition">
+    <li th:each="ligne : ${donnees}" th:with="part=${total == 0 ? 0 : ligne.value * 100 / total}">
+        <span th:text="${ligne.key}"></span>
+        <div class="piste"><div th:if="${ligne.value > 0}" th:style="|--part: ${part}%|"></div></div>
+        <span class="valeur"><strong th:text="${ligne.value}"></strong> · [[${part}]] %</span>
+    </li>
+</ul>
+
+</body>
+</html>

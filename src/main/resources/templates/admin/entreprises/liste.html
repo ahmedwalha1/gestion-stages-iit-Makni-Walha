@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Entreprises</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <div class="titre-page">
+        <div><h1>Entreprises d'accueil</h1></div>
+        <a class="bouton bouton-principal" th:href="@{/admin/entreprises/nouveau}"><svg th:replace="~{fragments/communs :: icone('ajouter')}"></svg>Ajouter une entreprise</a>
+    </div>
+    <form th:replace="~{fragments/communs :: recherche('/admin/entreprises', 'Nom, secteur ou ville')}"></form>
+
+    <section class="bloc">
+        <p class="vide" th:if="${page.empty}"><strong>Aucune entreprise trouvée</strong>Modifiez la recherche ou ajoutez une entreprise.</p>
+        <table class="tableau" th:unless="${page.empty}">
+            <thead><tr><th>Entreprise</th><th>Ville</th><th>Tuteur</th><th>Contact</th><th><span class="lecteur-ecran">Actions</span></th></tr></thead>
+            <tbody>
+            <tr th:each="entreprise : ${page.content}">
+                <td><strong th:text="${entreprise.nom}"></strong><small th:if="${entreprise.secteur}" th:text="${entreprise.secteur}"></small></td>
+                <td data-label="Ville" th:text="${entreprise.ville ?: 'Non renseignée'}"></td>
+                <td data-label="Tuteur" th:text="${entreprise.tuteurEntreprise ?: 'Non renseigné'}"></td>
+                <td data-label="Contact">[[${entreprise.emailContact ?: 'Non renseigné'}]]<small th:if="${entreprise.telephone}" th:text="${entreprise.telephone}"></small></td>
+                <td class="cellule-actions"><div class="actions">
+                    <a class="lien-action" th:href="@{/admin/entreprises/{id}/modifier(id=${entreprise.id})}">Modifier</a>
+                    <form th:replace="~{fragments/communs :: supprimer(|/admin/entreprises/${entreprise.id}/supprimer|, |L'entreprise « ${entreprise.nom} » sera supprimée définitivement.|)}"></form>
+                </div></td>
+            </tr>
+            </tbody>
+        </table>
+        <footer th:replace="~{fragments/communs :: pagination('/admin/entreprises', ${page})}"></footer>
+    </section>
+
+</th:block>
+</body>
+</html>

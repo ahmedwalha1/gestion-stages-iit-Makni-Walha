@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Étudiants</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <div class="titre-page">
+        <div><h1>Étudiants</h1></div>
+        <a class="bouton bouton-principal" th:href="@{/admin/etudiants/nouveau}"><svg th:replace="~{fragments/communs :: icone('ajouter')}"></svg>Ajouter un étudiant</a>
+    </div>
+    <form th:replace="~{fragments/communs :: recherche('/admin/etudiants', 'Nom, email, carte ou filière')}"></form>
+
+    <section class="bloc">
+        <p class="vide" th:if="${page.empty}"><strong>Aucun étudiant trouvé</strong>Modifiez la recherche ou ajoutez un étudiant.</p>
+        <table class="tableau" th:unless="${page.empty}">
+            <thead><tr><th>Étudiant</th><th>Carte</th><th>Filière</th><th>Compte</th><th><span class="lecteur-ecran">Actions</span></th></tr></thead>
+            <tbody>
+            <tr th:each="etudiant : ${page.content}">
+                <td><strong th:text="${etudiant.nomComplet}"></strong><small th:text="${etudiant.email}"></small></td>
+                <td data-label="Carte" th:text="${etudiant.numeroCarte}"></td>
+                <td data-label="Filière">[[${etudiant.filiere}]]<small th:if="${etudiant.niveau}" th:text="${etudiant.niveau}"></small></td>
+                <td data-label="Compte"><span class="badge" th:classappend="${etudiant.actif} ? '' : 'badge-inactif'" th:text="${etudiant.actif} ? 'Actif' : 'Inactif'"></span></td>
+                <td class="cellule-actions"><div class="actions">
+                    <a class="lien-action" th:href="@{/admin/etudiants/{id}/modifier(id=${etudiant.id})}">Modifier</a>
+                    <form th:replace="~{fragments/communs :: supprimer(|/admin/etudiants/${etudiant.id}/supprimer|, |Le compte de ${etudiant.nomComplet} sera supprimé définitivement.|)}"></form>
+                </div></td>
+            </tr>
+            </tbody>
+        </table>
+        <footer th:replace="~{fragments/communs :: pagination('/admin/etudiants', ${page})}"></footer>
+    </section>
+
+</th:block>
+</body>
+</html>

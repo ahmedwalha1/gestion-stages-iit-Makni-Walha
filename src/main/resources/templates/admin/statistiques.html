@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layout/principal}">
+<head>
+    <title>Statistiques</title>
+</head>
+<body>
+<th:block layout:fragment="contenu">
+
+    <div class="titre-page">
+        <div>
+            <h1>Statistiques des stages</h1>
+            <p>Calculées à partir des [[${stats.totalStages}]] stages enregistrés.</p>
+        </div>
+    </div>
+
+    <div class="pile">
+        <dl class="chiffres nombre">
+            <div><dt>Stages</dt><dd th:text="${stats.totalStages}"></dd></div>
+            <div><dt>Avancement moyen déclaré</dt><dd>[[${stats.avancementMoyen}]] %</dd></div>
+            <div><dt>Étapes validées sur [[${stats.etapesTotal}]]</dt><dd th:text="${stats.etapesValidees}"></dd></div>
+            <div><dt>Stages sans encadrant</dt><dd th:text="${stats.stagesSansEncadrant}"></dd></div>
+        </dl>
+        <section class="bloc">
+            <header><h2>Stages par statut</h2></header>
+            <div class="bloc-corps"><ul th:replace="~{fragments/communs :: repartition(${stats.stagesParStatut}, ${stats.totalStages})}"></ul></div>
+        </section>
+        <section class="bloc">
+            <header><h2>Stages par filière</h2></header>
+            <div class="bloc-corps">
+                <p class="discret" th:if="${#maps.isEmpty(stats.stagesParFiliere)}">Aucun stage enregistré.</p>
+                <ul th:replace="~{fragments/communs :: repartition(${stats.stagesParFiliere}, ${stats.totalStages})}"></ul>
+            </div>
+        </section>
+        <section class="bloc">
+            <header><h2>Stages par entreprise</h2></header>
+            <div class="bloc-corps">
+                <p class="discret" th:if="${#maps.isEmpty(stats.stagesParEntreprise)}">Aucun stage enregistré.</p>
+                <ul th:replace="~{fragments/communs :: repartition(${stats.stagesParEntreprise}, ${stats.totalStages})}"></ul>
+            </div>
+        </section>
+    </div>
+
+</th:block>
+</body>
+</html>

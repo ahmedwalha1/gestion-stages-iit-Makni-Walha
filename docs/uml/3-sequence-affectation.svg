@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 878" width="1240" height="878" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<title>Séquence : l&#x27;administrateur affecte un enseignant (SSR)</title><defs>
+<marker id="f" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M1 1 10 4.5 1 8" fill="none" stroke="#52615a" stroke-width="1.3"/></marker>
+<marker id="p" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M0 0 10 4.5 0 9z" fill="#52615a"/></marker>
+<marker id="h" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M1 1 14 7 1 13z" fill="#fff" stroke="#52615a" stroke-width="1.2"/></marker>
+<marker id="c" markerWidth="20" markerHeight="12" refX="1" refY="6" orient="auto"><path d="M1 6 9 1.5 17 6 9 10.500z" fill="#52615a"/></marker>
+</defs>
+<rect width="1240" height="878" fill="#fff"/>
+<text x="30" y="38" font-size="19" font-weight="700" fill="#14211c">Séquence : l&#x27;administrateur affecte un enseignant (SSR)</text>
+<path d="M115.0 110V854" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="31.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="115.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">Administrateur</text>
+<text x="115.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">navigateur</text>
+<path d="M360.0 110V854" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="276.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="360.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">AdminController</text>
+<text x="360.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">contrôleur MVC</text>
+<path d="M605.0 110V854" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="521.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="605.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">StageServiceImpl</text>
+<text x="605.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">service</text>
+<path d="M850.0 110V854" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="766.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="850.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">Repositories</text>
+<text x="850.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">stages, enseignants</text>
+<path d="M1095.0 110V854" stroke="#8fa097" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="1011.0" y="66" width="168" height="44" rx="4" fill="#e5f0eb" stroke="#1b5e4b" stroke-width="1.2"/>
+<text x="1095.0" y="85" text-anchor="middle" fill="#14211c" font-size="12.5" font-weight="600">Stage</text>
+<text x="1095.0" y="101" text-anchor="middle" fill="#52615a" font-size="11">entité</text>
+<path d="M115.0 160 L358.0 160" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="237.5" y="153" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">POST /admin/affectations (session + CSRF)</text>
+<path d="M360.0 204 L603.0 204" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="482.5" y="197" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">affecterEnseignant(stageId, enseignantId)</text>
+<path d="M605.0 248 L848.0 248" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="727.5" y="241" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">findById(stageId)</text>
+<path d="M850.0 292 L607.0 292" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="727.5" y="285" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Stage</text>
+<text x="76" y="333" text-anchor="start" fill="#92480a" font-size="12" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[le stage est terminé]</text>
+<path d="M605.0 362 L362.0 362" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="482.5" y="355" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">BusinessException</text>
+<path d="M20 386H1220" stroke="#92480a" stroke-dasharray="6 4"/>
+<text x="76" y="403" text-anchor="start" fill="#92480a" font-size="12" font-weight="600" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">[le stage est modifiable]</text>
+<path d="M605.0 432 L848.0 432" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="727.5" y="425" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">findById(enseignantId)</text>
+<path d="M850.0 476 L607.0 476" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="727.5" y="469" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">Enseignant</text>
+<path d="M605.0 520 L1093.0 520" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="850.0" y="513" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">setEnseignant(enseignant)</text>
+<path d="M605.0 564 L1093.0 564" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="850.0" y="557" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">actualiserStatut()</text>
+<path d="M1095.0 594 L1129.0 594 L1129.0 612 L1098.0 612" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="1137.0" y="608" text-anchor="start" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">EN_COURS</text>
+<path d="M605.0 652 L362.0 652" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="482.5" y="645" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">stage affecté (validation de la transaction)</text>
+<rect x="20" y="316" width="1200" height="360" fill="none" stroke="#92480a" rx="3"/><path d="M20 336h36l8-8V316H20z" fill="#fdf3e1" stroke="#92480a"/>
+<text x="28" y="331" text-anchor="start" fill="#92480a" font-size="12" font-weight="600">alt</text>
+<path d="M360.0 706 L117.0 706" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="237.5" y="699" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">redirection vers /admin/affectations</text>
+<path d="M115.0 750 L358.0 750" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#p)"/>
+<text x="237.5" y="743" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">GET /admin/affectations</text>
+<path d="M360.0 794 L117.0 794" fill="none" stroke="#52615a" stroke-width="1.3" marker-end="url(#f)" stroke-dasharray="6 4"/>
+<text x="237.5" y="787" text-anchor="middle" fill="#14211c" font-size="12" stroke="#fff" stroke-width="5" paint-order="stroke" stroke-linejoin="round">page HTML (Thymeleaf) avec le message</text>
+</svg>

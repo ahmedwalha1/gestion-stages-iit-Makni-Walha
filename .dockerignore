@@ -1,0 +1,5 @@
+# Seuls pom.xml et src/ servent à construire l'image du serveur
+*
+!pom.xml
+!src/
+src/test/

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!--
+    Champs réutilisables, à placer dans un <form th:object="...">.
+    __${nom}__ est remplacé par le nom du champ avant l'évaluation de th:field.
+-->
+
+<p th:fragment="erreurs" class="message message-erreur" role="alert" th:if="${#fields.hasGlobalErrors()}">
+    <svg th:replace="~{fragments/communs :: icone('erreur')}"></svg>
+    <span th:each="message : ${#fields.globalErrors()}" th:text="${message}"></span>
+</p>
+
+<div th:fragment="champ(nom, libelle, type, requis, aide)" class="champ">
+    <label th:for="${nom}">[[${libelle}]]<span class="requis" th:if="${requis}" aria-hidden="true"> *</span></label>
+    <input th:type="${type}" th:field="*{__${nom}__}" th:required="${requis}"
+           th:attr="aria-invalid=${#fields.hasErrors('__${nom}__')} ? 'true',aria-describedby=|${nom}-info|">
+    <div th:id="|${nom}-info|">
+        <p class="erreur" th:if="${#fields.hasErrors('__${nom}__')}" th:text="${#fields.errors('__${nom}__')[0]}"></p>
+        <p class="aide" th:if="${aide}" th:text="${aide}"></p>
+    </div>
+</div>
+
+<div th:fragment="zone(nom, libelle, requis, aide)" class="champ large">
+    <label th:for="${nom}">[[${libelle}]]<span class="requis" th:if="${requis}" aria-hidden="true"> *</span></label>
+    <textarea th:field="*{__${nom}__}" rows="4" th:required="${requis}"
+              th:attr="aria-invalid=${#fields.hasErrors('__${nom}__')} ? 'true',aria-describedby=|${nom}-info|"></textarea>
+    <div th:id="|${nom}-info|">
+        <p class="erreur" th:if="${#fields.hasErrors('__${nom}__')}" th:text="${#fields.errors('__${nom}__')[0]}"></p>
+        <p class="aide" th:if="${aide}" th:text="${aide}"></p>
+    </div>
+</div>
+
+<!-- Mot de passe : jamais renvoyé par le serveur ; facultatif en modification -->
+<div th:fragment="motDePasse(modification)" class="champ">
+    <label for="motDePasse">Mot de passe<span class="requis" th:unless="${modification}" aria-hidden="true"> *</span></label>
+    <input type="password" th:field="*{motDePasse}" autocomplete="new-password" th:required="${!modification}"
+           aria-describedby="motDePasse-info" th:attr="aria-invalid=${#fields.hasErrors('motDePasse')} ? 'true'">
+    <div id="motDePasse-info">
+        <p class="erreur" th:if="${#fields.hasErrors('motDePasse')}" th:text="${#fields.errors('motDePasse')[0]}"></p>
+        <p class="aide" th:text="${modification} ? 'Laissez vide pour conserver le mot de passe actuel.' : '6 caractères minimum.'"></p>
+    </div>
+</div>
+
+<label th:fragment="compteActif" class="option large">
+    <input type="checkbox" th:field="*{actif}"> Compte actif (un compte inactif ne peut plus se connecter)
+</label>
+
+</body>
+</html>

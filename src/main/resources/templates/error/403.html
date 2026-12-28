@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accès refusé - Suivi des stages</title>
+    <link rel="icon" type="image/svg+xml" th:href="@{/images/logo.svg}">
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="page-erreur">
+    <h1>Accès refusé</h1>
+    <p th:text="${messageErreur} ?: 'Votre compte ne permet pas d\'ouvrir cette page.'">Votre compte ne permet pas d'ouvrir cette page.</p>
+    <a class="bouton bouton-principal" th:href="@{/dashboard}">Revenir à l'accueil</a>
+</main>
+</body>
+</html>
