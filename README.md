@@ -52,13 +52,13 @@ Ces comptes et la clé JWT par défaut sont réservés à la démonstration.
 
 Contrôleurs (MVC et REST) → services → repositories → base de données. Les deux interfaces utilisent les mêmes services.
 
-Diagrammes : [cas d'utilisation](docs/uml/1-cas-utilisation.svg), [classes](docs/uml/2-classes.svg), [séquence SSR](docs/uml/3-sequence-affectation.svg), [séquence CSR](docs/uml/4-sequence-api-jwt.svg), [architecture](docs/uml/5-architecture.svg).
+Rapport : [PDF](docs/rapport/Rapport.pdf), [Word](docs/rapport/Rapport.docx).
 
-## Répartition du travail
+Diagrammes : [cas d'utilisation](docs/uml/1-cas-utilisation.svg), [architecture](docs/uml/5-architecture.svg), [paquetages](docs/uml/6-paquetages.svg), [contrôleurs](docs/uml/7-classes-controleurs.svg), [services](docs/uml/8-classes-services.svg), [repositories](docs/uml/9-classes-repositories.svg), [entités](docs/uml/2-classes.svg), [déploiement](docs/uml/10-deploiement.svg), [séquence SSR](docs/uml/3-sequence-affectation.svg), [séquence CSR](docs/uml/4-sequence-api-jwt.svg).
 
-- **Étudiant 1 :** interface SSR (administrateur) et ses tests.
-- **Étudiant 2 :** données, services, API REST, interface CSR et leurs tests.
-- **En commun :** sécurité, gestion des erreurs, Docker.
+## Équipe
+
+Ahmed Walha et Ahmed Makni. Les deux membres ont participé à toutes les parties.
 
 ## Origine
 

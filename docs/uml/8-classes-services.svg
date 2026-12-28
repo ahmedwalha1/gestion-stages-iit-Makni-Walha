@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1315" width="900" height="1315" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<title>Classes : couche service</title><defs>
+<marker id="f" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M1 1 10 4.5 1 8" fill="none" stroke="#52615a" stroke-width="1.3"/></marker>
+<marker id="h" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M1 1 14 7 1 13z" fill="#fff" stroke="#52615a" stroke-width="1.2"/></marker>
+</defs>
+<rect width="900" height="1315" fill="#fff"/>
+<text x="30" y="38" font-size="19" font-weight="700" text-anchor="start" fill="#14211c">Classes : couche service</text>
+<rect x="30" y="65" width="390" height="65" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="30" y="65" width="390" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="225.0" y="80" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«interface»</text>
+<text x="225.0" y="96" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">IUtilisateurService</text>
+<text x="39" y="123" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">trouverParEmail(email) : Utilisateur</text>
+<rect x="560" y="65" width="310" height="65" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="560" y="65" width="310" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="715.0" y="80" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«Service»</text>
+<text x="715.0" y="96" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">UtilisateurServiceImpl</text>
+<text x="569" y="123" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- UtilisateurRepository</text>
+<polyline points="560,85 420,85" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#h)"/>
+<rect x="30" y="156" width="390" height="150" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="30" y="156" width="390" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="225.0" y="171" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«interface»</text>
+<text x="225.0" y="187" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">IEtudiantService</text>
+<text x="39" y="214" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">rechercher(motCle, pageable) : Page&lt;Etudiant&gt;</text>
+<text x="39" y="231" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerTous() : List&lt;Etudiant&gt;</text>
+<text x="39" y="248" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">trouverParId(id) : Etudiant</text>
+<text x="39" y="265" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">creer(etudiant) : Etudiant</text>
+<text x="39" y="282" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">modifier(id, donnees) : Etudiant</text>
+<text x="39" y="299" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">supprimer(id)</text>
+<rect x="560" y="156" width="310" height="133" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="560" y="156" width="310" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="715.0" y="171" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«Service»</text>
+<text x="715.0" y="187" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">EtudiantServiceImpl</text>
+<text x="569" y="214" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EtudiantRepository</text>
+<text x="569" y="231" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- UtilisateurRepository</text>
+<text x="569" y="248" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- RoleRepository</text>
+<text x="569" y="265" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- StageRepository</text>
+<text x="569" y="282" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- PasswordEncoder</text>
+<polyline points="560,176 420,176" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#h)"/>
+<rect x="30" y="332" width="390" height="150" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="30" y="332" width="390" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="225.0" y="347" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«interface»</text>
+<text x="225.0" y="363" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">IEnseignantService</text>
+<text x="39" y="390" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">rechercher(motCle, pageable) : Page&lt;Enseignant&gt;</text>
+<text x="39" y="407" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerTous() : List&lt;Enseignant&gt;</text>
+<text x="39" y="424" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">trouverParId(id) : Enseignant</text>
+<text x="39" y="441" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">creer(enseignant) : Enseignant</text>
+<text x="39" y="458" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">modifier(id, donnees) : Enseignant</text>
+<text x="39" y="475" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">supprimer(id)</text>
+<rect x="560" y="332" width="310" height="133" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="560" y="332" width="310" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="715.0" y="347" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«Service»</text>
+<text x="715.0" y="363" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">EnseignantServiceImpl</text>
+<text x="569" y="390" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EnseignantRepository</text>
+<text x="569" y="407" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- UtilisateurRepository</text>
+<text x="569" y="424" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- RoleRepository</text>
+<text x="569" y="441" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- StageRepository</text>
+<text x="569" y="458" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- PasswordEncoder</text>
+<polyline points="560,352 420,352" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#h)"/>
+<rect x="30" y="508" width="390" height="150" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="30" y="508" width="390" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="225.0" y="523" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«interface»</text>
+<text x="225.0" y="539" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">IEntrepriseService</text>
+<text x="39" y="566" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">rechercher(motCle, pageable) : Page&lt;Entreprise&gt;</text>
+<text x="39" y="583" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerToutes() : List&lt;Entreprise&gt;</text>
+<text x="39" y="600" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">trouverParId(id) : Entreprise</text>
+<text x="39" y="617" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">creer(entreprise) : Entreprise</text>
+<text x="39" y="634" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">modifier(id, donnees) : Entreprise</text>
+<text x="39" y="651" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">supprimer(id)</text>
+<rect x="560" y="508" width="310" height="82" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="560" y="508" width="310" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="715.0" y="523" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«Service»</text>
+<text x="715.0" y="539" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">EntrepriseServiceImpl</text>
+<text x="569" y="566" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EntrepriseRepository</text>
+<text x="569" y="583" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- StageRepository</text>
+<polyline points="560,528 420,528" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#h)"/>
+<rect x="30" y="684" width="390" height="184" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="30" y="684" width="390" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="225.0" y="699" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«interface»</text>
+<text x="225.0" y="715" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">IStageService</text>
+<text x="39" y="742" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">rechercher(motCle, statut, pageable) : Page&lt;Stage&gt;</text>
+<text x="39" y="759" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerAffectables() : List&lt;Stage&gt;</text>
+<text x="39" y="776" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerParEnseignant(email) : List&lt;Stage&gt;</text>
+<text x="39" y="793" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">consulter(id, email) : Stage</text>
+<text x="39" y="810" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">trouverStageEtudiant(email) : Stage</text>
+<text x="39" y="827" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">creer(stage) · modifier(id, donnees) · supprimer(id)</text>
+<text x="39" y="844" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">affecterEnseignant(stageId, enseignantId) : Stage</text>
+<text x="39" y="861" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">declarerAvancement(stageId, email, %, commentaire)</text>
+<rect x="560" y="684" width="310" height="133" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="560" y="684" width="310" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="715.0" y="699" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«Service»</text>
+<text x="715.0" y="715" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">StageServiceImpl</text>
+<text x="569" y="742" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- StageRepository</text>
+<text x="569" y="759" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EtudiantRepository</text>
+<text x="569" y="776" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EnseignantRepository</text>
+<text x="569" y="793" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EntrepriseRepository</text>
+<text x="569" y="810" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- UtilisateurRepository</text>
+<polyline points="560,704 420,704" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#h)"/>
+<rect x="30" y="894" width="390" height="201" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="30" y="894" width="390" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="225.0" y="909" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«interface»</text>
+<text x="225.0" y="925" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">ISuiviStageService</text>
+<text x="39" y="952" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerEtapes() · evaluerEtape()</text>
+<text x="39" y="969" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerReunions() · listerReunionsEnseignant()</text>
+<text x="39" y="986" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerProchainesReunions() · trouverReunion()</text>
+<text x="39" y="1003" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">planifierReunion() · modifierReunion()</text>
+<text x="39" y="1020" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">supprimerReunion()</text>
+<text x="39" y="1037" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerObservations() · ajouterObservation()</text>
+<text x="39" y="1054" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">supprimerObservation()</text>
+<text x="39" y="1071" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">listerLivrables() · deposerLivrable()</text>
+<text x="39" y="1088" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">supprimerLivrable()</text>
+<rect x="560" y="894" width="310" height="133" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="560" y="894" width="310" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="715.0" y="909" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«Service»</text>
+<text x="715.0" y="925" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">SuiviStageServiceImpl</text>
+<text x="569" y="952" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- IStageService</text>
+<text x="569" y="969" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EtapeProgressionRepository</text>
+<text x="569" y="986" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- ReunionSuiviRepository</text>
+<text x="569" y="1003" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- ObservationRepository</text>
+<text x="569" y="1020" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- LivrableRepository</text>
+<polyline points="560,914 420,914" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#h)"/>
+<rect x="30" y="1121" width="390" height="65" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="30" y="1121" width="390" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="225.0" y="1136" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«interface»</text>
+<text x="225.0" y="1152" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">IStatistiqueService</text>
+<text x="39" y="1179" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">calculer() : StatistiquesDTO</text>
+<rect x="560" y="1121" width="310" height="133" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="560" y="1121" width="310" height="40" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="715.0" y="1136" font-size="11" font-weight="400" text-anchor="middle" fill="#52615a">«Service»</text>
+<text x="715.0" y="1152" font-size="13" font-weight="600" text-anchor="middle" fill="#14211c">StatistiqueServiceImpl</text>
+<text x="569" y="1179" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EtudiantRepository</text>
+<text x="569" y="1196" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EnseignantRepository</text>
+<text x="569" y="1213" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EntrepriseRepository</text>
+<text x="569" y="1230" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- StageRepository</text>
+<text x="569" y="1247" font-size="12" font-weight="400" text-anchor="start" fill="#14211c">- EtapeProgressionRepository</text>
+<polyline points="560,1141 420,1141" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#h)"/>
+<polyline points="560,942 490,942 490,754 420,754" fill="none" stroke="#52615a" stroke-width="1.2" marker-end="url(#f)"/>
+<text x="30" y="1288" font-size="12" font-weight="400" text-anchor="start" fill="#52615a">Flèche pointillée : réalisation de l&#x27;interface. Flèche pleine : le suivi utilise le service des stages.</text>
+<text x="30" y="1306" font-size="12" font-weight="400" text-anchor="start" fill="#52615a">Attributs : types des composants injectés par le constructeur.</text>
+</svg>

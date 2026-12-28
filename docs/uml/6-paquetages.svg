@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 730" width="1000" height="730" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<title>Diagramme de paquetages : com.iit.stages</title><defs>
+<marker id="f" markerWidth="11" markerHeight="9" refX="10" refY="4.5" orient="auto"><path d="M1 1 10 4.5 1 8" fill="none" stroke="#52615a" stroke-width="1.3"/></marker>
+<marker id="h" markerWidth="16" markerHeight="14" refX="14" refY="7" orient="auto"><path d="M1 1 14 7 1 13z" fill="#fff" stroke="#52615a" stroke-width="1.2"/></marker>
+</defs>
+<rect width="1000" height="730" fill="#fff"/>
+<text x="30" y="38" font-size="19" font-weight="700" text-anchor="start" fill="#14211c">Diagramme de paquetages : com.iit.stages</text>
+<rect x="330" y="70" width="110" height="20" rx="3" fill="#fdf3e1" stroke="#52615a" stroke-width="1.2"/>
+<rect x="330" y="90" width="340" height="100" rx="3" fill="#fdf3e1" stroke="#52615a" stroke-width="1.2"/>
+<text x="500.0" y="114" font-size="14" font-weight="600" text-anchor="middle" fill="#14211c">controller</text>
+<text x="500.0" y="132" font-size="12" font-weight="400" text-anchor="middle" fill="#52615a">entrées HTTP</text>
+<rect x="350.0" y="144" width="140.0" height="30" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<text x="420.0" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#14211c">mvc (SSR)</text>
+<rect x="510.0" y="144" width="140.0" height="30" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<text x="580.0" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#14211c">rest (API)</text>
+<rect x="330" y="250" width="110" height="20" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<rect x="330" y="270" width="340" height="100" rx="3" fill="#e6f2ec" stroke="#52615a" stroke-width="1.2"/>
+<text x="500.0" y="294" font-size="14" font-weight="600" text-anchor="middle" fill="#14211c">service</text>
+<text x="500.0" y="312" font-size="12" font-weight="400" text-anchor="middle" fill="#52615a">interfaces et règles métier</text>
+<rect x="350.0" y="324" width="300.0" height="30" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<text x="500.0" y="344" font-size="12" font-weight="400" text-anchor="middle" fill="#14211c">impl</text>
+<rect x="330" y="430" width="110" height="20" rx="3" fill="#e8eef7" stroke="#52615a" stroke-width="1.2"/>
+<rect x="330" y="450" width="340" height="70" rx="3" fill="#e8eef7" stroke="#52615a" stroke-width="1.2"/>
+<text x="500.0" y="474" font-size="14" font-weight="600" text-anchor="middle" fill="#14211c">repository</text>
+<text x="500.0" y="492" font-size="12" font-weight="400" text-anchor="middle" fill="#52615a">accès aux données</text>
+<rect x="330" y="580" width="110" height="20" rx="3" fill="#e8eef7" stroke="#52615a" stroke-width="1.2"/>
+<rect x="330" y="600" width="340" height="100" rx="3" fill="#e8eef7" stroke="#52615a" stroke-width="1.2"/>
+<text x="500.0" y="624" font-size="14" font-weight="600" text-anchor="middle" fill="#14211c">model</text>
+<text x="500.0" y="642" font-size="12" font-weight="400" text-anchor="middle" fill="#52615a">entités JPA</text>
+<rect x="350.0" y="654" width="300.0" height="30" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<text x="500.0" y="674" font-size="12" font-weight="400" text-anchor="middle" fill="#14211c">enums</text>
+<rect x="760" y="70" width="110" height="20" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="760" y="90" width="200" height="100" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<text x="860.0" y="114" font-size="14" font-weight="600" text-anchor="middle" fill="#14211c">dto</text>
+<text x="860.0" y="132" font-size="12" font-weight="400" text-anchor="middle" fill="#52615a">objets échangés</text>
+<rect x="780.0" y="144" width="160.0" height="30" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<text x="860.0" y="164" font-size="12" font-weight="400" text-anchor="middle" fill="#14211c">mapper</text>
+<rect x="760" y="265" width="110" height="20" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="760" y="285" width="200" height="70" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<text x="860.0" y="309" font-size="14" font-weight="600" text-anchor="middle" fill="#14211c">exception</text>
+<text x="860.0" y="327" font-size="12" font-weight="400" text-anchor="middle" fill="#52615a">erreurs métier</text>
+<rect x="40" y="265" width="110" height="20" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="40" y="285" width="200" height="70" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<text x="140.0" y="309" font-size="14" font-weight="600" text-anchor="middle" fill="#14211c">config</text>
+<text x="140.0" y="327" font-size="12" font-weight="400" text-anchor="middle" fill="#52615a">données de démonstration</text>
+<rect x="40" y="430" width="110" height="20" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<rect x="40" y="450" width="200" height="70" rx="3" fill="#fff" stroke="#52615a" stroke-width="1.2"/>
+<text x="140.0" y="474" font-size="14" font-weight="600" text-anchor="middle" fill="#14211c">security</text>
+<text x="140.0" y="492" font-size="12" font-weight="400" text-anchor="middle" fill="#52615a">JWT, session, rôles</text>
+<polyline points="500,190 500,270" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<polyline points="670,150 760,150" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<polyline points="500,370 500,450" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<polyline points="500,520 500,600" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<polyline points="670,320 760,320" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<polyline points="240,320 330,320" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<polyline points="240,485 330,485" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<polyline points="670,350 715,350 715,630 670,630" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<polyline points="960,150 982,150 982,665 670,665" fill="none" stroke="#52615a" stroke-width="1.2" stroke-dasharray="6 4" marker-end="url(#f)"/>
+<text x="30" y="722" font-size="12" font-weight="400" text-anchor="start" fill="#52615a">Flèche pointillée : « utilise ». Seules les dépendances principales sont dessinées.</text>
+</svg>
